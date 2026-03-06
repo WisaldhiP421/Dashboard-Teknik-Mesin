@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Putaran Mesin - BBPPMPV BOE Malang</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Container Utama -->
+    <div class="app-container">
+        
+        <!-- TOP BAR -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <img src="images/Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg.png" alt="Logo Kementerian Pendidikan" class="logo-kemendikbud">
+                <span class="institution-name">BBPPMPV BOE Malang</span>
+            </div>
+            <div class="top-bar-center">
+                <h1 class="page-title">Putaran Mesin</h1>
+            </div>
+            <div class="top-bar-right">
+                <div class="user-info">
+                    <span class="user-greeting">Selamat datang</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTAINER (Sidebar + Content) -->
+        <div class="main-wrapper">
+            
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <div class="nav-section">
+                        <h3 class="nav-section-title">Menu Utama</h3>
+                        <ul class="nav-list">
+                            <li class="nav-item">
+                                <a href="#" class="nav-link active">
+                                    <span class="nav-icon">📊</span>
+                                    <span class="nav-text">Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="nav-section">
+                        <h3 class="nav-section-title">Tools</h3>
+                        <ul class="nav-list">
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                                    <span class="nav-icon">💾</span>
+                                    <span class="nav-text">Simpan Hasil</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <main class="main-content">
+                
+                <!-- Content Header -->
+                <div class="content-header">
+                    <h2>Dashboard Parameter Pemesinan</h2>
+                    <p class="subtitle">Hitung putaran mesin berdasarkan parameter pemesinan yang dipilih</p>
+                </div>
+
+                <!-- Ilustrasi Mesin Bubut -->
+                <div class="illustration-section">
+                    <img src="images/turning-machine.svg" alt="Ilustrasi Mesin Bubut" class="turning-illustration">
+                    <div class="illustration-caption">
+                        <p>Mesin Bubut (Turning Machine)</p>
+                    </div>
+                </div>
+
+                <!-- Main Dashboard Content -->
+                <div class="dashboard-container">
+                    
+                    <!-- Kolom Kiri: Input Parameters -->
+                    <div class="dashboard-left">
+                        <div class="card parameter-card">
+                            <div class="card-header">
+                                <h3>📝 Parameter Pemesinan</h3>
+                            </div>
+                            <div class="card-body">
+                                
+                                <!-- Tool Type Selection -->
+                                <div class="form-group">
+                                    <label for="tool-type" class="form-label">Jenis Pahat *</label>
+                                    <select id="tool-type" class="form-control combo-button">
+                                        <option value="">-- Pilih Jenis Pahat --</option>
+                                        <option value="hss">HSS (High Speed Steel)</option>
+                                        <option value="carbide">Cemented Carbide</option>
+                                    </select>
+                                    <small class="form-text">Pilih jenis pahat yang akan digunakan</small>
+                                </div>
+
+                                <!-- Material Selection -->
+                                <div class="form-group">
+                                    <label for="material" class="form-label">Material Benda Kerja *</label>
+                                    <select id="material" class="form-control combo-button" disabled>
+                                        <option value="">-- Pilih Material --</option>
+                                    </select>
+                                    <small class="form-text" id="material-desc"></small>
+                                </div>
+
+                                <!-- Diameter Input -->
+                                <div class="form-group">
+                                    <label for="diameter" class="form-label">Diameter Benda Kerja (d) *</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="diameter" class="form-control" placeholder="Masukkan diameter (mm)" min="1" max="500">
+                                        <span class="input-unit">mm</span>
+                                    </div>
+                                    <small class="form-text">Diameter maksimal benda kerja (1-500 mm)</small>
+                                </div>
+
+                                <!-- Cutting Speed Display -->
+                                <div class="form-group">
+                                    <label for="cutting-speed" class="form-label">Kecepatan Potong (Cs)</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="cutting-speed" class="form-control" readonly>
+                                        <span class="input-unit">m/min</span>
+                                    </div>
+                                    <small class="form-text">Otomatis ditentukan dari jenis pahat dan material</small>
+                                </div>
+
+                                <!-- Feed Rate Selection -->
+                                <div class="form-group">
+                                    <label for="feed-rate" class="form-label">Feed Rate (f) *</label>
+                                    <select id="feed-rate" class="form-control combo-button">
+                                        <option value="">-- Pilih Feed Rate --</option>
+                                    </select>
+                                    <small class="form-text">Kecepatan umpan per putaran (mm/rev)</small>
+                                </div>
+
+                                <!-- Tool Radius Selection -->
+                                <div class="form-group">
+                                    <label for="tool-radius" class="form-label">Radius Pahat (r) *</label>
+                                    <select id="tool-radius" class="form-control combo-button">
+                                        <option value="">-- Pilih Radius Pahat --</option>
+                                    </select>
+                                    <small class="form-text">Radius mata potong pahat (mm)</small>
+                                </div>
+
+                                <!-- Depth of Cut Selection -->
+                                <div class="form-group">
+                                    <label for="depth-of-cut" class="form-label">Kedalaman Potong (ap)</label>
+                                    <select id="depth-of-cut" class="form-control combo-button">
+                                        <option value="">-- Pilih Kedalaman Potong --</option>
+                                    </select>
+                                    <small class="form-text">Kedalaman potong dalam satu operasi</small>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="button-group">
+                                    <button id="btn-calculate" class="btn btn-primary">
+                                        <span class="btn-icon">⚙️</span>
+                                        Hitung Putaran
+                                    </button>
+                                    <button id="btn-reset" class="btn btn-secondary">
+                                        <span class="btn-icon">🔄</span>
+                                        Reset
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Results -->
+                    <div class="dashboard-right">
+                        
+                        <!-- RPM Result Card -->
+                        <div class="card result-card">
+                            <div class="card-header">
+                                <h3>🎯 Hasil Perhitungan</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="result-display">
+                                    <div class="rpm-box">
+                                        <p class="rpm-label">Putaran Mesin (n)</p>
+                                        <p class="rpm-value" id="rpm-result">--</p>
+                                        <p class="rpm-unit">RPM</p>
+                                    </div>
+                                    <p class="result-note">
+                                        Gunakan putaran mesin ini di mesin bubut Anda untuk operasi pemesinan optimal.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Surface Roughness Card -->
+                        <div class="card roughness-card">
+                            <div class="card-header">
+                                <h3>🎨 Kekasaran Permukaan</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="roughness-display">
+                                    <div class="ra-box">
+                                        <p class="ra-label">Ra (Kekasaran Permukaan)</p>
+                                        <p class="ra-value" id="ra-result">--</p>
+                                        <p class="ra-unit">μm</p>
+                                    </div>
+                                    <div class="roughness-classification">
+                                        <p class="classification-label">Klasifikasi:</p>
+                                        <p class="classification-value" id="roughness-class">--</p>
+                                    </div>
+                                    <div class="roughness-visualization">
+                                        <svg id="roughness-chart" width="100%" height="120" style="margin-top: 12px;">
+                                            <defs>
+                                                <linearGradient id="roughnessGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                    <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+                                                    <stop offset="25%" style="stop-color:#3b82f6;stop-opacity:1" />
+                                                    <stop offset="50%" style="stop-color:#f59e0b;stop-opacity:1" />
+                                                    <stop offset="75%" style="stop-color:#ef4444;stop-opacity:1" />
+                                                </linearGradient>
+                                            </defs>
+                                            <!-- Grid background -->
+                                            <rect width="100%" height="100%" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1"/>
+                                            <!-- Gradient bar -->
+                                            <rect x="10" y="20" width="calc(100% - 20)" height="30" fill="url(#roughnessGradient)" rx="4"/>
+                                            <!-- Scale labels -->
+                                            <text x="10" y="60" font-size="12" fill="#6b7280">Sangat Halus</text>
+                                            <text x="calc(50% - 30)" y="60" font-size="12" fill="#6b7280">Sedang</text>
+                                            <text x="calc(100% - 100)" y="60" font-size="12" fill="#6b7280">Sangat Kasar</text>
+                                        </svg>
+                                    </div>
+                                    <p class="roughness-note">
+                                        Kecepatan umpan dan radius pahat mempengaruhi kualitas permukaan akhir.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Formula Info Card -->
+                        <div class="card info-card">
+                            <div class="card-header">
+                                <h3>📐 Rumus Perhitungan</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="formula-box">
+                                    <p class="formula-title">Putaran Mesin (RPM)</p>
+                                    <p class="formula-text">n = (Cs × 1000) / (π × d)</p>
+                                    
+                                    <p class="formula-title" style="margin-top: 20px;">Kekasaran Permukaan (Ra)</p>
+                                    <p class="formula-text">Ra = f² / (8 × r)</p>
+                                    
+                                    <div class="formula-variables">
+                                        <div class="variable-item">
+                                            <span class="var-name">n</span>
+                                            <span class="var-desc">Putaran mesin (RPM)</span>
+                                        </div>
+                                        <div class="variable-item">
+                                            <span class="var-name">Cs</span>
+                                            <span class="var-desc">Kecepatan potong (m/min)</span>
+                                        </div>
+                                        <div class="variable-item">
+                                            <span class="var-name">d</span>
+                                            <span class="var-desc">Diameter benda kerja (mm)</span>
+                                        </div>
+                                        <div class="variable-item">
+                                            <span class="var-name">Ra</span>
+                                            <span class="var-desc">Kekasaran permukaan (μm)</span>
+                                        </div>
+                                        <div class="variable-item">
+                                            <span class="var-name">f</span>
+                                            <span class="var-desc">Feed rate (mm/rev)</span>
+                                        </div>
+                                        <div class="variable-item">
+                                            <span class="var-name">r</span>
+                                            <span class="var-desc">Radius pahat (mm)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Operating Range Card -->
+                        <div class="card range-card">
+                            <div class="card-header">
+                                <h3>📊 Range Operasi</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="range-info">
+                                    <p class="range-label">Min RPM:</p>
+                                    <p class="range-value" id="min-rpm">--</p>
+                                </div>
+                                <div class="range-info">
+                                    <p class="range-label">Max RPM:</p>
+                                    <p class="range-value" id="max-rpm">--</p>
+                                </div>
+                                <p class="range-note">
+                                    Rentang putaran yang aman untuk operasi pemesinan
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="config/data.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+</html>

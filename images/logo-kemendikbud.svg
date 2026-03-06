@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="95" fill="#2563eb" stroke="#1e40af" stroke-width="3"/>
+  
+  <!-- Shield Shape -->
+  <path d="M 100 20 L 160 50 L 160 110 Q 100 160 100 160 Q 100 160 40 110 L 40 50 Z" 
+        fill="#ffffff" opacity="0.95"/>
+  
+  <!-- Center Design - Book/Education Symbol -->
+  <g transform="translate(100,90)">
+    <!-- Book -->
+    <rect x="-20" y="-15" width="40" height="30" fill="none" stroke="#2563eb" stroke-width="2" rx="2"/>
+    <line x1="0" y1="-15" x2="0" y2="15" stroke="#2563eb" stroke-width="2"/>
+    <path d="M -10 -5 L 10 -5" stroke="#2563eb" stroke-width="1.5"/>
+    <path d="M -10 0 L 10 0" stroke="#2563eb" stroke-width="1.5"/>
+    <path d="M -10 5 L 10 5" stroke="#2563eb" stroke-width="1.5"/>
+    
+    <!-- Gear - Representing Technical/Industrial -->
+    <circle cx="35" cy="-5" r="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+    <rect x="32" y="-13" width="1.5" height="3" fill="#2563eb"/>
+    <rect x="32" y="10" width="1.5" height="3" fill="#2563eb"/>
+    <rect x="28" y="-3" width="3" height="1.5" fill="#2563eb"/>
+    <rect x="40" y="-3" width="3" height="1.5" fill="#2563eb"/>
+  </g>
+  
+  <!-- Text Banner -->
+  <text x="100" y="180" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">
+    KEMENDIKBUD
+  </text>
+  
+  <!-- Stars (untuk dekorasi) -->
+  <circle cx="50" cy="45" r="3" fill="#fbbf24" opacity="0.8"/>
+  <circle cx="150" cy="45" r="3" fill="#fbbf24" opacity="0.8"/>
+  <circle cx="50" cy="135" r="2" fill="#fbbf24" opacity="0.6"/>
+  <circle cx="150" cy="135" r="2" fill="#fbbf24" opacity="0.6"/>
+</svg>
